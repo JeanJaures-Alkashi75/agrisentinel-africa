@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSentinel Africa — Poste de contrôle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark">AS</span>
+      <div class="topbar__title">
+        <strong>AgriSentinel Africa</strong>
+        <span>Poste de contrôle des exploitations</span>
+      </div>
+    </div>
+    <div class="topbar__status">
+      <span class="dot dot--live"></span>
+      Réseau de capteurs actif — 6 parcelles connectées
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ DIAGNOSTIC IA VISUELLE ============ -->
+    <section class="panel panel--diagnosis" aria-labelledby="diag-title">
+      <div class="panel__header">
+        <span class="panel__eyebrow">Pilier 01 — Vision par ordinateur</span>
+        <h2 id="diag-title">Diagnostic d'une culture</h2>
+        <p class="panel__lede">
+          Importez une photo de feuille ou de plante. L'IA identifie les
+          maladies, carences ou signes de stress, et propose une
+          recommandation immédiate.
+        </p>
+      </div>
+
+      <div class="diagnosis__body">
+        <div class="upload" id="uploadZone">
+          <input type="file" id="imageInput" accept="image/*" hidden>
+          <div class="upload__preview" id="imagePreview">
+            <span class="upload__icon">📷</span>
+            <p>Glissez une image ici, ou <button type="button" id="browseBtn" class="link-btn">choisissez un fichier</button></p>
+            <p class="upload__hint">Formats JPG, PNG — feuille, fruit ou plante entière</p>
+          </div>
+        </div>
+
+        <div class="parcel-select">
+          <label for="parcelSelect">Parcelle concernée</label>
+          <select id="parcelSelect"></select>
+        </div>
+
+        <button id="analyzeBtn" class="btn btn--primary" disabled>
+          Lancer le diagnostic
+        </button>
+
+        <div class="result" id="resultBox" hidden>
+          <div class="result__header">
+            <span class="severity-badge" id="severityBadge"></span>
+            <h3 id="diagnosisLabel"></h3>
+          </div>
+          <div class="result__confidence">
+            <div class="confidence-bar">
+              <div class="confidence-bar__fill" id="confidenceFill"></div>
+            </div>
+            <span id="confidenceValue"></span>
+          </div>
+          <p class="result__recommendation" id="recommendationText"></p>
+
+          <div class="result__fusion" id="fusionBox" hidden>
+            <h4>Analyse croisée — Capteurs IoT</h4>
+            <ul id="contributingFactors"></ul>
+            <div class="risk-pill" id="globalRiskPill"></div>
+          </div>
+
+          <button id="speakBtn" class="btn btn--secondary">
+            🔊 Écouter le diagnostic (assistant vocal)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAPTEURS IOT ============ -->
+    <section class="panel panel--sensors" aria-labelledby="sensors-title">
+      <div class="panel__header">
+        <span class="panel__eyebrow">Pilier 02 — Réseau de capteurs IoT</span>
+        <h2 id="sensors-title">Relevés en temps réel</h2>
+      </div>
+      <div class="sensor-grid" id="sensorGrid">
+        <!-- généré par JS -->
+      </div>
+      <button id="refreshSensors" class="btn btn--ghost">↻ Actualiser les relevés</button>
+    </section>
+
+    <!-- ============ CARTE DE SANTÉ AGRICOLE (DRONE) ============ -->
+    <section class="panel panel--map" aria-labelledby="map-title">
+      <div class="panel__header">
+        <span class="panel__eyebrow">Pilier 03 — Carte de santé agricole (drone)</span>
+        <h2 id="map-title">État des parcelles</h2>
+        <p class="panel__lede">
+          Synthèse générée après inspection automatique des parcelles.
+        </p>
+      </div>
+      <div class="health-map" id="healthMap">
+        <!-- généré par JS -->
+      </div>
+      <div class="legend">
+        <span><i class="legend__dot legend__dot--vert"></i> Zone saine</span>
+        <span><i class="legend__dot legend__dot--jaune"></i> Zone à surveiller</span>
+        <span><i class="legend__dot legend__dot--rouge"></i> Zone critique</span>
+      </div>
+    </section>
+
+    <!-- ============ ASSISTANT VOCAL ============ -->
+    <section class="panel panel--voice" aria-labelledby="voice-title">
+      <div class="panel__header">
+        <span class="panel__eyebrow">Pilier 04 — Assistant vocal multilingue</span>
+        <h2 id="voice-title">Demandez à l'assistant</h2>
+        <p class="panel__lede">
+          Posez une question comme le ferait un agriculteur sur le terrain,
+          dans la langue de votre choix.
+        </p>
+      </div>
+
+      <div class="lang-select">
+        <label for="languageSelect">Langue de l'assistant</label>
+        <select id="languageSelect">
+          <option value="fr">Français</option>
+          <option value="dyu">Dioula</option>
+          <option value="bci">Baoulé</option>
+          <option value="bm">Bambara</option>
+          <option value="wo">Wolof</option>
+          <option value="ln">Lingala</option>
+        </select>
+      </div>
+
+      <div class="voice__suggestions" id="voiceSuggestions">
+        <button class="chip" data-q="jaunes">Pourquoi mes feuilles deviennent jaunes ?</button>
+        <button class="chip" data-q="arroser">Dois-je arroser aujourd'hui ?</button>
+        <button class="chip" data-q="risque">Y a-t-il un risque sur mes parcelles ?</button>
+      </div>
+
+      <div class="voice__exchange" id="voiceExchange" hidden>
+        <p class="voice__question" id="voiceQuestion"></p>
+        <p class="voice__answer" id="voiceAnswer"></p>
+      </div>
+
+      <div class="lang-notice" id="langNotice" hidden>
+        <strong>Traduction en cours de validation</strong>
+        <p>
+          Le moteur de traduction et de synthèse vocale pour cette langue
+          est en cours de développement, en partenariat avec des locuteurs
+          natifs et des agronomes locaux afin de garantir la justesse du
+          vocabulaire technique (maladies, sols, traitements). En attendant,
+          les réponses restent disponibles en français ci-dessous.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>
+      AgriSentinel Africa — Prototype présenté dans le cadre du
+      Sahal Tech Innovation Challenge 2026 (« AI Solutions for Africa »).
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
